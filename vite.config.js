@@ -13,6 +13,9 @@ import portfolio from "./content/portfolio.json";
 const ROOT_STATIC_FILES = [
   { path: "Anurag-Baliyan.pdf", mime: "application/pdf" },
   { path: "favicon.ico", mime: "image/x-icon" },
+  { path: "robots.txt", mime: "text/plain; charset=utf-8" },
+  { path: "sitemap.xml", mime: "application/xml; charset=utf-8" },
+  { path: "llms.txt", mime: "text/plain; charset=utf-8" },
   ...["projects", "logos"].flatMap((dir) =>
     readdirSync(resolve(__dirname, "images", dir)).map((name) => ({
       path: `images/${dir}/${name}`,

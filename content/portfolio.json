@@ -1,7 +1,11 @@
 {
   "site": {
-    "title": "Anurag Baliyan — Software Engineer",
-    "description": "Portfolio of Anurag Baliyan, Software Engineer in Gurugram, India. Case studies in high-throughput APIs, B2B commerce workflows, and multi-platform release delivery.",
+    "url": "https://anuragbaliyan.github.io",
+    "title": "Anurag Baliyan — Software Engineer | Gurugram, India",
+    "description": "Portfolio of Anurag Baliyan, Software Engineer at Razorfish in Gurugram, India. High-throughput APIs (20,000+ req/s), B2B commerce, SAP workflows, and Go services.",
+    "keywords": "Anurag Baliyan, Software Engineer, Gurugram India, Razorfish, Technical Consultant, Solutions Engineer, Delivery Management, API Performance Optimization, Redis, Elasticsearch, MySQL, Spryker Certified Foundations Developer, Laravel, Magento, Drupal, Go Microservices, PostgreSQL, RabbitMQ, B2B eCommerce, SAP Integration",
+    "ogImage": "/images/image.jpeg",
+    "ogImageAlt": "Portrait of Anurag Baliyan, Software Engineer in Gurugram, India",
     "author": "Anurag Baliyan",
     "role": "Software Engineer",
     "location": "Gurugram, India",
@@ -87,6 +91,11 @@
         "contribution": "I moved repeated offer reads into Redis, routed filtered searches through Elasticsearch, and tuned the remaining MySQL queries.",
         "result": "20,000+",
         "caption": "requests per second in production"
+      },
+      "seo": {
+        "title": "Royal Enfield Festival Offers API (20,000+ req/s) | Anurag Baliyan",
+        "description": "How Anurag Baliyan optimized Royal Enfield's Festival Offers API with Redis caching, Elasticsearch, database indexing, and MySQL query tuning to sustain 20,000+ req/s.",
+        "keywords": "Royal Enfield, Festival Offers API, 20000 req/s, API Performance Optimization, Redis Caching, Elasticsearch, MySQL Query Tuning, Database Indexing, High-Throughput Backend, Anurag Baliyan, Razorfish"
       }
     },
     {
@@ -147,6 +156,11 @@
         "contribution": "I built the path from negotiated price to partial order, including escalation and safe retries when posting orders to SAP.",
         "result": "Quote → order",
         "caption": "with multi-stage approvals"
+      },
+      "seo": {
+        "title": "Redington Online B2B Quote-to-Order & SAP Sync | Anurag Baliyan",
+        "description": "B2B quotation workflow with price negotiation, multi-stage approvals, escalation, and partial orders, paired with asynchronous SAP sync, retries, and duplicate protection.",
+        "keywords": "Redington Online, B2B Quotation Workflow, Price Negotiation, Multi-Stage Approvals, Partial Orders, Asynchronous SAP Integration, Idempotent Retries, Duplicate Protection, B2B Commerce, Anurag Baliyan"
       }
     },
     {
@@ -173,7 +187,7 @@
       },
       "sections": {
         "problem": [
-          "The digital platform ran across two separate applications: Magento managed inventory, orders, and vehicle bookings, while Drupal managed editorial and marketing content. Because customers moved seamlessly between content pages and booking flows, deploying one application without coordinating with the other risked mismatched states and prolonged maintenance windows."
+          "The digital platform ran across two separate applications: Magento managed inventory, orders, and vehicle bookings, while Drupal managed editorial and marketing content. Because customers moved directly between content pages and booking flows, deploying one application without coordinating with the other risked mismatched states and prolonged maintenance windows."
         ],
         "contribution": [
           "I delivered backend features for the engagement while simultaneously contributing to Royal Enfield. Alongside feature work, I helped streamline how releases were coordinated across Magento and Drupal—making cross-platform dependencies explicit, aligning deployment sequences, and tightening handoffs before cutover.",
@@ -206,6 +220,11 @@
         "contribution": "I delivered backend features and helped coordinate the Magento and Drupal cutover so that content and bookings could go live together.",
         "result": "~50%",
         "caption": "less release downtime across both platforms"
+      },
+      "seo": {
+        "title": "Citroën India Magento & Drupal Release Delivery | Anurag Baliyan",
+        "description": "Backend feature delivery and coordinated Magento and Drupal release alignment for Citroën India, contributing to an approximately 50% reduction in release downtime.",
+        "keywords": "Citroën India, Magento, Drupal, Release Engineering, Release Coordination, Cross-Platform Deployment, Downtime Reduction, eCommerce Backend, Anurag Baliyan, Razorfish"
       }
     },
     {
@@ -230,6 +249,11 @@
         "contribution": "I built and maintained Laravel workflows for B2B sales, taking orders through multiple approval steps across a catalogue of 450+ products.",
         "result": "8,900+",
         "caption": "customers supported by the sales workflows"
+      },
+      "seo": {
+        "title": "HINCOL Laravel B2B Sales & Approval Workflows | Anurag Baliyan",
+        "description": "Laravel sales and multi-step order approval workflows built and maintained for HINCOL, supporting operations across 8,900+ customers and 450+ products.",
+        "keywords": "HINCOL, Laravel, PHP, B2B Sales Workflows, Multi-Step Order Approvals, Enterprise eCommerce Operations, Anurag Baliyan"
       }
     },
     {
@@ -254,6 +278,11 @@
         "contribution": "I developed Go services for contract processing and shipment-location data, using PostgreSQL for storage and RabbitMQ for messaging.",
         "result": "8",
         "caption": "Go services for mining operations"
+      },
+      "seo": {
+        "title": "Vedanta Black Mountain Go Microservices | Anurag Baliyan",
+        "description": "Eight Go microservices backed by PostgreSQL and RabbitMQ built for Vedanta Black Mountain mining operations, contract processing, and shipment-location workflows.",
+        "keywords": "Vedanta Black Mountain, Go Microservices, Golang, PostgreSQL, RabbitMQ, Mining Operations Software, Contract Processing, Shipment Location Data, Distributed Systems, Anurag Baliyan"
       }
     }
   ],
