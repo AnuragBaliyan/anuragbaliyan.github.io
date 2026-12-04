@@ -18,7 +18,7 @@ export default function HeroSection({ hero, site }) {
         </h1>
         <div className="intro-role">
           <span aria-hidden="true" />
-          Software Engineer
+          {site.role}
         </div>
         <p className="hero-intro">{hero.intro}</p>
         <div className="hero-actions">

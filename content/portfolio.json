@@ -2,8 +2,8 @@
   "site": {
     "url": "https://anuragbaliyan.github.io",
     "title": "Anurag Baliyan — Software Engineer | Gurugram, India",
-    "description": "Portfolio of Anurag Baliyan, Software Engineer at Razorfish in Gurugram, India. High-throughput APIs (20,000+ req/s), B2B commerce, SAP workflows, and Go services.",
-    "keywords": "Anurag Baliyan, Software Engineer, Gurugram India, Razorfish, Technical Consultant, Solutions Engineer, Delivery Management, API Performance Optimization, Redis, Elasticsearch, MySQL, Spryker Certified Foundations Developer, Laravel, Magento, Drupal, Go Microservices, PostgreSQL, RabbitMQ, B2B eCommerce, SAP Integration",
+    "description": "Anurag Baliyan builds event-driven systems with Go, Laravel, and RabbitMQ. Explore production APIs, SAP integrations, and backend services for mining and commerce.",
+    "keywords": "Anurag Baliyan, Software Engineer, Sapient Razorfish, Go, PHP, Laravel, RabbitMQ, PostgreSQL, Redis, MySQL, Elasticsearch, Docker, Spryker, Distributed Systems, Event-Driven Architecture",
     "ogImage": "/images/image.jpeg",
     "ogImageAlt": "Portrait of Anurag Baliyan, Software Engineer in Gurugram, India",
     "author": "Anurag Baliyan",
@@ -18,7 +18,7 @@
   "hero": {
     "eyebrow": "Software Engineer · Gurugram, India",
     "heading": "Anurag Baliyan",
-    "intro": "I build high-throughput APIs, commerce platforms, and the backend systems that keep them running.",
+    "intro": "I build Go and Laravel backends for mining and commerce, from services that track shipments to an offers API that handles 20,000+ requests per second.",
     "primaryAction": {
       "label": "Explore my work",
       "href": "#selected-work"
@@ -39,12 +39,13 @@
         "value": "20,000+ req/s",
         "context": "Sustained by the Festival Offers API in production"
       },
-      "roleContext": "Backend performance & API engineering · Razorfish engagement",
+      "roleContext": "Backend performance & API engineering · Jul 2024 – Feb 2025",
       "technologies": [
         "Redis",
         "Elasticsearch",
         "MySQL",
-        "Database Indexing"
+        "Database Indexing",
+        "RabbitMQ"
       ],
       "diagram": {
         "id": "royal-enfield",
@@ -58,10 +59,12 @@
         ],
         "contribution": [
           "I focused on the request path of the Festival Offers API to remove unnecessary database work on the read path. I introduced Redis caching for active offer payloads, used Elasticsearch for fast indexed lookups, added targeted database indexes, and tuned the underlying MySQL queries.",
-          "Before the changes, offer requests waited directly on unoptimized MySQL reads. After the changes, incoming API requests first checked Redis for cached offer data; searches and filtered lookups resolved through indexed Elasticsearch queries, and only cache misses or fallback reads touched tuned, properly indexed MySQL queries."
+          "Before the changes, offer requests waited directly on unoptimized MySQL reads. After the changes, incoming API requests first checked Redis for cached offer data; searches and filtered lookups resolved through indexed Elasticsearch queries, and only cache misses or fallback reads touched tuned, properly indexed MySQL queries.",
+          "I also built a RabbitMQ pipeline for registrations and bookings. Separate consumers sent events to the dealer management system, Salesforce, and SAP, with retries and failed-message reprocessing."
         ],
         "outcome": [
-          "With caching, indexing, and query tuning working together in the request path, the Festival Offers API sustained more than 20,000 requests per second in production during live traffic."
+          "With caching, indexing, and query tuning working together in the request path, the Festival Offers API sustained more than 20,000 requests per second in production during live traffic.",
+          "QA reported an approximately 35% improvement in API performance after the caching, indexing, query, and backend code changes."
         ]
       },
       "technicalDetails": {
@@ -108,12 +111,12 @@
         "value": "Quote → Approval → SAP Order",
         "context": "End-to-end B2B workflow with partial-order support and idempotent sync"
       },
-      "roleContext": "Workflow design & ERP integration engineering · Razorfish engagement",
+      "roleContext": "Workflow design & ERP integration engineering · Jul 2022 – Jun 2024",
       "technologies": [
-        "B2B Quotation Workflows",
-        "Asynchronous Queues",
-        "SAP Integration",
-        "Retry & Duplicate Protection"
+        "Spryker",
+        "Laravel",
+        "RabbitMQ",
+        "SAP"
       ],
       "diagram": {
         "id": "redington-online",
@@ -127,10 +130,11 @@
         ],
         "contribution": [
           "I designed and built the quotation workflow end to end: capturing negotiated prices, routing quotes through multi-stage approvals, handling escalation paths when approvals needed higher authority, and supporting partial orders against an approved quote.",
-          "For downstream fulfillment, I built asynchronous SAP integrations equipped with automatic retries and duplicate protection so transient failures recover cleanly without double-posting."
+          "For downstream fulfillment, I built asynchronous SAP integrations equipped with automatic retries and duplicate protection so transient failures recover cleanly without double-posting.",
+          "The quotation workflow spanned roughly 23 database tables. RabbitMQ connected Spryker and Laravel services to SAP for customer creation, inventory updates, shipments, and contract generation."
         ],
         "outcome": [
-          "Buyers could negotiate pricing, track multi-stage approvals, and place partial orders without waiting on brittle synchronous ERP calls. Safe retries matter directly to both sides: the buyer does not lose an approved order or get billed twice during a transient network glitch, and the operations team avoids manual re-entry or reconciling duplicate SAP transactions."
+          "Asynchronous processing, retries, and operational logging improved synchronization reliability by approximately 40% across products, inventory, pricing, and orders. The platform supported 10,000+ products, 8,000+ customers, and 150+ orders per day."
         ]
       },
       "technicalDetails": {
@@ -154,8 +158,8 @@
       "chapter": {
         "discipline": "B2B commerce",
         "contribution": "I built the path from negotiated price to partial order, including escalation and safe retries when posting orders to SAP.",
-        "result": "Quote → order",
-        "caption": "with multi-stage approvals"
+        "result": "~40%",
+        "caption": "improvement in synchronization reliability"
       },
       "seo": {
         "title": "Redington Online B2B Quote-to-Order & SAP Sync | Anurag Baliyan",
@@ -173,7 +177,7 @@
         "value": "~50% less downtime",
         "context": "Team release-downtime reduction across Magento and Drupal deployments"
       },
-      "roleContext": "Backend engineering & cross-platform release coordination · Razorfish engagement",
+      "roleContext": "Backend engineering & cross-platform release coordination · Jul 2024 – Feb 2025",
       "technologies": [
         "Magento",
         "Drupal",
@@ -190,7 +194,7 @@
           "The digital platform ran across two separate applications: Magento managed inventory, orders, and vehicle bookings, while Drupal managed editorial and marketing content. Because customers moved directly between content pages and booking flows, deploying one application without coordinating with the other risked mismatched states and prolonged maintenance windows."
         ],
         "contribution": [
-          "I delivered backend features for the engagement while simultaneously contributing to Royal Enfield. Alongside feature work, I helped streamline how releases were coordinated across Magento and Drupal—making cross-platform dependencies explicit, aligning deployment sequences, and tightening handoffs before cutover.",
+          "I developed backend APIs for the car configurator, parts, service cost calculator, and bookings. I also helped coordinate releases between Drupal’s content pages and Magento Enterprise’s inventory and booking workflows.",
           "While the overall ~50% reduction in release downtime was a shared team result, my specific contribution focused on the backend implementation and the coordination work that brought both application release paths into alignment."
         ],
         "outcome": [
@@ -230,23 +234,24 @@
     {
       "client": "HINCOL",
       "title": "B2B sales and approval workflows",
-      "summary": "Built and maintained Laravel sales and multi-step approval workflows supporting order operations across more than 8,900 customers and 450+ products.",
+      "summary": "I designed HINCOL’s Laravel CRM as a modular monolith, with modules for leads, requests for quotation, discounts, sales orders, and approvals. The platform supported 8,900+ customers and 450+ products.",
       "technologies": [
-        "Laravel",
         "PHP",
-        "Approval Workflows"
+        "Laravel",
+        "SAP",
+        "Jenkins"
       ],
       "slug": "hincol",
       "number": "04",
       "kind": "Project brief",
-      "roleContext": "Laravel sales and multi-step order approvals",
+      "roleContext": "Laravel sales and multi-step order approvals · Feb 2025 – Present · Simplifying Jenkins deployments helped reduce release downtime by approximately 50%.",
       "metric": {
         "value": "8,900+ customers · 450+ products",
         "context": "Supported operations"
       },
       "chapter": {
         "discipline": "Commerce operations",
-        "contribution": "I built and maintained Laravel workflows for B2B sales, taking orders through multiple approval steps across a catalogue of 450+ products.",
+        "contribution": "I built the Laravel sales and approval workflows and moved email, PDF generation, and SAP order submission into background jobs.",
         "result": "8,900+",
         "caption": "customers supported by the sales workflows"
       },
@@ -259,23 +264,24 @@
     {
       "client": "Vedanta Black Mountain",
       "title": "Go microservices for mining operations",
-      "summary": "Developed eight Go services backed by PostgreSQL and RabbitMQ to handle operational workflows including contract processing and shipment-location data.",
+      "summary": "I built eight Go services and designed 100+ PostgreSQL tables and entities for a new mining platform. RabbitMQ consumers processed PDF contracts and shipment-location events.",
       "technologies": [
         "Go",
         "PostgreSQL",
-        "RabbitMQ"
+        "RabbitMQ",
+        "Docker"
       ],
       "slug": "vedanta-black-mountain",
       "number": "05",
       "kind": "Project brief",
-      "roleContext": "Go services for contract and shipment workflows",
+      "roleContext": "Go services for contract and shipment workflows · Feb 2026 – Present · JWT authentication, Docker Compose, unit tests, and Swagger API documentation.",
       "metric": {
         "value": "8 Go services",
         "context": "Supported operations"
       },
       "chapter": {
         "discipline": "Distributed systems",
-        "contribution": "I developed Go services for contract processing and shipment-location data, using PostgreSQL for storage and RabbitMQ for messaging.",
+        "contribution": "I designed the database schema and built Go APIs for mining operations, with role-based access controls and RabbitMQ consumers for contract and shipment events.",
         "result": "8",
         "caption": "Go services for mining operations"
       },
@@ -288,76 +294,58 @@
   ],
   "experience": {
     "heading": "Experience & Background",
-    "summary": "I have worked at Razorfish in Gurugram since January 2022, delivering backend systems, API integrations, and cross-platform commerce releases. Beyond writing code, I mentor junior developers, improve technical documentation so teams share knowledge reliably, and participate in technical interviews.",
-    "careerDirections": "Alongside software engineering, I am open to technical consulting, solutions engineering, and project or delivery management roles where architectural clarity, stakeholder alignment, and dependable execution matter.",
+    "summary": "I’ve worked at Sapient Razorfish in Gurugram since January 2022. I design APIs, model business workflows in PostgreSQL, and use RabbitMQ to keep orders, bookings, and shipments in sync across systems.",
+    "careerDirections": "I’m open to backend engineering roles across Europe and would need visa sponsorship to relocate.",
     "timeline": [
       {
-        "title": "Software Developer",
-        "company": "Razorfish",
+        "title": "Backend Software Engineer",
+        "company": "Sapient Razorfish",
         "location": "Gurugram, India",
         "type": "Full-time",
-        "period": "December 2023 – Present",
+        "period": "January 2022 – Present",
         "highlights": [
-          "Developed and maintained scalable eCommerce capabilities on the Spryker platform, focusing on reliability and performance.",
-          "Led API development and third-party integration efforts using Redis, Elasticsearch, RabbitMQ, and Jenkins.",
-          "Mentored junior developers, documented technical processes, and participated in technical interviews."
+          "Built eight Go services for Vedanta Black Mountain and designed more than 100 PostgreSQL tables and entities for its mining platform.",
+          "Organized HINCOL’s Laravel backend into modules for quotations, sales orders, discounts, and approvals.",
+          "Built RabbitMQ integrations for bookings and SAP orders, with retries and failed-message reprocessing."
         ],
         "technologies": [
-          "Spryker",
+          "Go",
           "PHP",
-          "Redis",
-          "Elasticsearch",
-          "RabbitMQ",
-          "Jenkins"
-        ]
-      },
-      {
-        "title": "Associate Software Developer",
-        "company": "Razorfish",
-        "location": "Gurugram, India",
-        "type": "Full-time",
-        "period": "January 2022 – December 2023",
-        "highlights": [
-          "Collaborated with eCommerce architects to build and maintain web applications across Laravel, Magento, and Spryker.",
-          "Conducted code reviews, debugged production issues with senior engineers, and contributed to API integrations and feature releases."
-        ],
-        "technologies": [
           "Laravel",
-          "Magento",
           "Spryker",
-          "JavaScript",
-          "React.js",
-          "Node.js",
-          "SQL",
-          "MongoDB",
-          "Git"
+          "RabbitMQ",
+          "PostgreSQL",
+          "Redis",
+          "Docker"
         ]
       }
     ],
     "education": [
       {
-        "degree": "MCA in Computer Applications",
+        "degree": "Master of Computer Applications",
         "institution": "SRM Institute of Science and Technology",
         "location": "Ghaziabad, Uttar Pradesh",
-        "period": "July 2020 – July 2022"
+        "period": "2020 – 2022",
+        "grade": "CGPA 9.28/10"
       },
       {
         "degree": "B.Sc. in Computer Science",
         "institution": "SRM Institute of Science and Technology",
         "location": "Ghaziabad, Uttar Pradesh",
-        "period": "July 2017 – June 2020"
+        "period": "2017 – 2020"
       }
     ],
     "credentials": [
       {
         "name": "Spryker Certified Foundations Developer",
-        "period": "September 2022 – September 2023"
+        "period": "Issued September 2022"
       }
-    ]
+    ],
+    "languages": "English (fluent, C2) and Hindi (native)"
   },
   "contact": {
     "heading": "Let’s talk",
-    "message": "I’m open to software engineering, technical consulting, solutions engineering, and project or delivery management conversations across industries. If a team needs someone who can connect technical execution with practical business outcomes, I’d be glad to connect.",
+    "message": "Have a backend engineering role or a distributed systems project in mind? I’d love to hear about it.",
     "linkedinLabel": "Connect on LinkedIn"
   }
 }

@@ -1,27 +1,27 @@
 # Anurag Baliyan — Software Engineer
 
-> Portfolio of Anurag Baliyan, Software Engineer at Razorfish in Gurugram, India. High-throughput APIs (20,000+ req/s), B2B commerce, SAP workflows, and Go services.
+> Anurag Baliyan builds event-driven systems with Go, Laravel, and RabbitMQ. Explore production APIs, SAP integrations, and backend services for mining and commerce.
 
 ## Profile
 - Name: Anurag Baliyan
 - Title: Software Engineer
 - Location: Gurugram, India
-- Current Employer: Razorfish (since January 2022; Associate Software Developer Jan 2022–Dec 2023, Software Developer Dec 2023–Present)
-- Open To: Software Engineering, Technical Consulting, Solutions Engineering, and Project or Delivery Management
+- Current role: Backend Software Engineer, Sapient Razorfish (January 2022 – Present)
+- Opportunities: I’m open to backend engineering roles across Europe and would need visa sponsorship to relocate.
 - LinkedIn: https://www.linkedin.com/in/anurag-baliyan
 - Canonical URL: https://anuragbaliyan.github.io/
 
 ## Case Studies & Projects
-- [Royal Enfield: Keeping festival offers fast under load](https://anuragbaliyan.github.io/work/royal-enfield/) — Reworked the request path of the Festival Offers API with Redis caching, Elasticsearch, database indexing, and MySQL query tuning so it sustained 20,000+ requests per second in production. (Outcome: 20,000+ req/s; Tech: Redis, Elasticsearch, MySQL, Database Indexing)
-- [Redington Online: From a negotiated quote to an order](https://anuragbaliyan.github.io/work/redington-online/) — Designed and built a B2B quotation workflow with multi-stage approvals, escalation, and partial orders, paired with asynchronous SAP integrations featuring safe retries and duplicate protection. (Outcome: Quote → Approval → SAP Order; Tech: B2B Quotation Workflows, Asynchronous Queues, SAP Integration, Retry & Duplicate Protection)
+- [Royal Enfield: Keeping festival offers fast under load](https://anuragbaliyan.github.io/work/royal-enfield/) — Reworked the request path of the Festival Offers API with Redis caching, Elasticsearch, database indexing, and MySQL query tuning so it sustained 20,000+ requests per second in production. (Outcome: 20,000+ req/s; Tech: Redis, Elasticsearch, MySQL, Database Indexing, RabbitMQ)
+- [Redington Online: From a negotiated quote to an order](https://anuragbaliyan.github.io/work/redington-online/) — Designed and built a B2B quotation workflow with multi-stage approvals, escalation, and partial orders, paired with asynchronous SAP integrations featuring safe retries and duplicate protection. (Outcome: Quote → Approval → SAP Order; Tech: Spryker, Laravel, RabbitMQ, SAP)
 - [Citroën India: Releasing two connected platforms together](https://anuragbaliyan.github.io/work/citroen-india/) — Delivered backend features and helped streamline cross-application releases across Magento and Drupal, contributing to an approximately 50% reduction in release downtime. (Outcome: ~50% less downtime; Tech: Magento, Drupal, Backend APIs, Release Coordination)
-- [HINCOL: B2B sales and approval workflows](https://anuragbaliyan.github.io/work/hincol/) — Built and maintained Laravel sales and multi-step approval workflows supporting order operations across more than 8,900 customers and 450+ products. (Outcome: 8,900+ customers · 450+ products; Tech: Laravel, PHP, Approval Workflows)
-- [Vedanta Black Mountain: Go microservices for mining operations](https://anuragbaliyan.github.io/work/vedanta-black-mountain/) — Developed eight Go services backed by PostgreSQL and RabbitMQ to handle operational workflows including contract processing and shipment-location data. (Outcome: 8 Go services; Tech: Go, PostgreSQL, RabbitMQ)
+- [HINCOL: B2B sales and approval workflows](https://anuragbaliyan.github.io/work/hincol/) — I designed HINCOL’s Laravel CRM as a modular monolith, with modules for leads, requests for quotation, discounts, sales orders, and approvals. The platform supported 8,900+ customers and 450+ products. (Outcome: 8,900+ customers · 450+ products; Tech: PHP, Laravel, SAP, Jenkins)
+- [Vedanta Black Mountain: Go microservices for mining operations](https://anuragbaliyan.github.io/work/vedanta-black-mountain/) — I built eight Go services and designed 100+ PostgreSQL tables and entities for a new mining platform. RabbitMQ consumers processed PDF contracts and shipment-location events. (Outcome: 8 Go services; Tech: Go, PostgreSQL, RabbitMQ, Docker)
 
 ## Education & Credentials
-- MCA in Computer Applications, SRM Institute of Science and Technology (Ghaziabad, Uttar Pradesh, July 2020 – July 2022)
-- B.Sc. in Computer Science, SRM Institute of Science and Technology (Ghaziabad, Uttar Pradesh, July 2017 – June 2020)
-- Spryker Certified Foundations Developer (September 2022 – September 2023)
+- Master of Computer Applications, SRM Institute of Science and Technology (Ghaziabad, Uttar Pradesh, 2020 – 2022)
+- B.Sc. in Computer Science, SRM Institute of Science and Technology (Ghaziabad, Uttar Pradesh, 2017 – 2020)
+- Spryker Certified Foundations Developer (Issued September 2022)
 
-## Leadership & Collaboration
-- I have worked at Razorfish in Gurugram since January 2022, delivering backend systems, API integrations, and cross-platform commerce releases. Beyond writing code, I mentor junior developers, improve technical documentation so teams share knowledge reliably, and participate in technical interviews.
+## Background
+- I’ve worked at Sapient Razorfish in Gurugram since January 2022. I design APIs, model business workflows in PostgreSQL, and use RabbitMQ to keep orders, bookings, and shipments in sync across systems.

@@ -77,6 +77,7 @@ export default function HomePage({ data }) {
                     <strong>{e.degree}</strong>
                     <br />
                     {e.institution} · {e.period}
+                    {e.grade && <> · {e.grade}</>}
                   </p>
                 ))}
                 {experience.credentials.map((c) => (
@@ -86,6 +87,7 @@ export default function HomePage({ data }) {
                     {c.period}
                   </p>
                 ))}
+                <p><strong>Languages</strong><br />{experience.languages}</p>
               </details>
             </div>
           </div>

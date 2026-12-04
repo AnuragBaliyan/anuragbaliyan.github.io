@@ -88,8 +88,7 @@ export default function Layout({ data, activeNav, children }) {
                 Let’s <em>talk.</em>
               </h2>
               <p>
-                Have a backend challenge or a role in mind? I’d love to hear
-                about it.
+                {data.contact.message}
               </p>
             </div>
             <div className="footer-links">

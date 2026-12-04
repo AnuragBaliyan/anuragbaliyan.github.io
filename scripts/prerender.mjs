@@ -19,6 +19,13 @@ const SITE_URL = (PORTFOLIO.site.url || "https://anuragbaliyan.github.io").repla
   "",
 );
 
+const GOOGLE_TAG = `  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPT7PTV2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>`;
+
 function escAttr(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -34,8 +41,8 @@ function safeJsonLd(obj) {
 function buildPersonSchema() {
   const knowsAboutSet = new Set([
     "Software Engineering",
-    "Technical Consulting",
-    "Solutions Engineering",
+    "Distributed Systems",
+    "Event-Driven Architecture",
     "Release Coordination",
     "API Performance Optimization",
   ]);
@@ -63,7 +70,7 @@ function buildPersonSchema() {
     },
     worksFor: {
       "@type": "Organization",
-      name: "Razorfish",
+      name: PORTFOLIO.experience.timeline[0].company,
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -297,8 +304,8 @@ function buildLlmsTxt() {
     `- Name: ${PORTFOLIO.site.author}`,
     `- Title: ${PORTFOLIO.site.role}`,
     `- Location: ${PORTFOLIO.site.location}`,
-    `- Current Employer: Razorfish (since January 2022; Associate Software Developer Jan 2022–Dec 2023, Software Developer Dec 2023–Present)`,
-    `- Open To: Software Engineering, Technical Consulting, Solutions Engineering, and Project or Delivery Management`,
+    `- Current role: ${PORTFOLIO.experience.timeline[0].title}, ${PORTFOLIO.experience.timeline[0].company} (${PORTFOLIO.experience.timeline[0].period})`,
+    `- Opportunities: ${PORTFOLIO.experience.careerDirections}`,
     `- LinkedIn: ${PORTFOLIO.site.linkedinUrl}`,
     `- Canonical URL: ${SITE_URL}/`,
     "",
@@ -316,7 +323,7 @@ function buildLlmsTxt() {
       (c) => `- ${c.name} (${c.period})`,
     ),
     "",
-    "## Leadership & Collaboration",
+    "## Background",
     `- ${PORTFOLIO.experience.summary}`,
     "",
   ];
@@ -347,6 +354,7 @@ async function run() {
     for (const page of PAGES) {
       const target = resolve(DIST, page.file);
       let html = readFileSync(target, "utf-8");
+      html = html.replace("<head>", `<head>\n${GOOGLE_TAG}`);
       const appHtml = render(page.key);
       html = html.replace("<!--ssr-outlet-->", appHtml);
 
