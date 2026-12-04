@@ -1,0 +1,334 @@
+{
+  "site": {
+    "title": "Anurag Baliyan — Software Engineer",
+    "description": "Portfolio of Anurag Baliyan, Software Engineer in Gurugram, India. Case studies in high-throughput APIs, B2B commerce workflows, and multi-platform release delivery.",
+    "author": "Anurag Baliyan",
+    "role": "Software Engineer",
+    "location": "Gurugram, India",
+    "linkedinUrl": "https://www.linkedin.com/in/anurag-baliyan",
+    "resumePdf": {
+      "path": "Anurag-Baliyan.pdf",
+      "label": "Download résumé (PDF)"
+    }
+  },
+  "hero": {
+    "eyebrow": "Software Engineer · Gurugram, India",
+    "heading": "Anurag Baliyan",
+    "intro": "I build high-throughput APIs, commerce platforms, and the backend systems that keep them running.",
+    "primaryAction": {
+      "label": "Explore my work",
+      "href": "#selected-work"
+    },
+    "secondaryAction": {
+      "label": "Connect on LinkedIn",
+      "href": "https://www.linkedin.com/in/anurag-baliyan"
+    }
+  },
+  "caseStudies": [
+    {
+      "slug": "royal-enfield",
+      "number": "01",
+      "client": "Royal Enfield",
+      "title": "Keeping festival offers fast under load",
+      "summary": "Reworked the request path of the Festival Offers API with Redis caching, Elasticsearch, database indexing, and MySQL query tuning so it sustained 20,000+ requests per second in production.",
+      "metric": {
+        "value": "20,000+ req/s",
+        "context": "Sustained by the Festival Offers API in production"
+      },
+      "roleContext": "Backend performance & API engineering · Razorfish engagement",
+      "technologies": [
+        "Redis",
+        "Elasticsearch",
+        "MySQL",
+        "Database Indexing"
+      ],
+      "diagram": {
+        "id": "royal-enfield",
+        "title": "Festival Offers API request path before and after optimization",
+        "caption": "Serving hot festival offer lookups from Redis and indexed Elasticsearch prevented high-concurrency bursts from saturating MySQL connections."
+      },
+      "sections": {
+        "problem": [
+          "During major festival campaigns, large volumes of riders check promotional offers at the same time. When every incoming request on the Festival Offers API falls through to relational database queries that lack targeted indexes or rely on expensive joins, database CPU and connection pools become the bottleneck.",
+          "At festival scale, a slow or overloaded offers endpoint affects both user experience and campaign conversion right when traffic peaks."
+        ],
+        "contribution": [
+          "I focused on the request path of the Festival Offers API to remove unnecessary database work on the read path. I introduced Redis caching for active offer payloads, used Elasticsearch for fast indexed lookups, added targeted database indexes, and tuned the underlying MySQL queries.",
+          "Before the changes, offer requests waited directly on unoptimized MySQL reads. After the changes, incoming API requests first checked Redis for cached offer data; searches and filtered lookups resolved through indexed Elasticsearch queries, and only cache misses or fallback reads touched tuned, properly indexed MySQL queries."
+        ],
+        "outcome": [
+          "With caching, indexing, and query tuning working together in the request path, the Festival Offers API sustained more than 20,000 requests per second in production during live traffic."
+        ]
+      },
+      "technicalDetails": {
+        "summary": "Technical details: request-path layers and data store roles",
+        "items": [
+          {
+            "label": "Edge & API Entry",
+            "detail": "Festival Offers API receives high-concurrency read traffic during campaign spikes."
+          },
+          {
+            "label": "Cache Layer (Redis)",
+            "detail": "Hot festival offer responses are served directly from memory on cache hit, keeping read latency low and avoiding repeated relational queries."
+          },
+          {
+            "label": "Search & Lookup (Elasticsearch)",
+            "detail": "Indexed offer and catalog attributes handle structured lookups without putting full-text or multi-filter load on MySQL."
+          },
+          {
+            "label": "Relational Store (MySQL)",
+            "detail": "Queries were tuned and backed by targeted indexes so cache misses and origin reads execute predictably."
+          }
+        ]
+      },
+      "preview": "A cache-first API serving 20,000+ requests per second during festival campaigns.",
+      "chapter": {
+        "discipline": "API performance",
+        "contribution": "I moved repeated offer reads into Redis, routed filtered searches through Elasticsearch, and tuned the remaining MySQL queries.",
+        "result": "20,000+",
+        "caption": "requests per second in production"
+      }
+    },
+    {
+      "slug": "redington-online",
+      "number": "02",
+      "client": "Redington Online",
+      "title": "From a negotiated quote to an order",
+      "summary": "Designed and built a B2B quotation workflow with multi-stage approvals, escalation, and partial orders, paired with asynchronous SAP integrations featuring safe retries and duplicate protection.",
+      "metric": {
+        "value": "Quote → Approval → SAP Order",
+        "context": "End-to-end B2B workflow with partial-order support and idempotent sync"
+      },
+      "roleContext": "Workflow design & ERP integration engineering · Razorfish engagement",
+      "technologies": [
+        "B2B Quotation Workflows",
+        "Asynchronous Queues",
+        "SAP Integration",
+        "Retry & Duplicate Protection"
+      ],
+      "diagram": {
+        "id": "redington-online",
+        "title": "B2B quotation, multi-stage approval, and asynchronous SAP order flow",
+        "caption": "Decoupling SAP order submission behind an asynchronous queue with duplicate protection keeps quote conversion responsive while ensuring retries never create duplicate ERP orders."
+      },
+      "sections": {
+        "problem": [
+          "B2B distribution purchases rarely follow a simple fixed-price cart flow. Buyers negotiate pricing on bulk orders, requests require sign-off across multiple internal approvers, stalled approvals need escalation, and buyers often convert only part of an approved quote into an order.",
+          "At the same time, every confirmed order has to reach SAP reliably. If an integration call fails mid-flight or times out, naive retries risk creating duplicate orders in the ERP, while silent failures leave buyers and operations teams out of sync."
+        ],
+        "contribution": [
+          "I designed and built the quotation workflow end to end: capturing negotiated prices, routing quotes through multi-stage approvals, handling escalation paths when approvals needed higher authority, and supporting partial orders against an approved quote.",
+          "For downstream fulfillment, I built asynchronous SAP integrations equipped with automatic retries and duplicate protection so transient failures recover cleanly without double-posting."
+        ],
+        "outcome": [
+          "Buyers could negotiate pricing, track multi-stage approvals, and place partial orders without waiting on brittle synchronous ERP calls. Safe retries matter directly to both sides: the buyer does not lose an approved order or get billed twice during a transient network glitch, and the operations team avoids manual re-entry or reconciling duplicate SAP transactions."
+        ]
+      },
+      "technicalDetails": {
+        "summary": "Technical details: state transitions and safe retry mechanics",
+        "items": [
+          {
+            "label": "Quotation State Machine",
+            "detail": "Tracks draft requests, negotiated line-item pricing, multi-stage approval states, escalation triggers, and remaining quantities for partial orders."
+          },
+          {
+            "label": "Asynchronous SAP Dispatch",
+            "detail": "Decouples order placement in the commerce storefront from SAP ERP ingestion so ERP latency or brief outages do not block buyer confirmation."
+          },
+          {
+            "label": "Retries with Duplicate Protection",
+            "detail": "Failed synchronization attempts are retried with idempotency safeguards so a repeated delivery updates or confirms the intended transaction rather than creating a second SAP order."
+          }
+        ]
+      },
+      "preview": "A B2B quotation workflow connecting buyer approvals to reliable SAP orders.",
+      "chapter": {
+        "discipline": "B2B commerce",
+        "contribution": "I built the path from negotiated price to partial order, including escalation and safe retries when posting orders to SAP.",
+        "result": "Quote → order",
+        "caption": "with multi-stage approvals"
+      }
+    },
+    {
+      "slug": "citroen-india",
+      "number": "03",
+      "client": "Citroën India",
+      "title": "Releasing two connected platforms together",
+      "summary": "Delivered backend features and helped streamline cross-application releases across Magento and Drupal, contributing to an approximately 50% reduction in release downtime.",
+      "metric": {
+        "value": "~50% less downtime",
+        "context": "Team release-downtime reduction across Magento and Drupal deployments"
+      },
+      "roleContext": "Backend engineering & cross-platform release coordination · Razorfish engagement",
+      "technologies": [
+        "Magento",
+        "Drupal",
+        "Backend APIs",
+        "Release Coordination"
+      ],
+      "diagram": {
+        "id": "citroen-india",
+        "title": "Coordinated release workflow across Drupal content and Magento commerce",
+        "caption": "Aligning release checks and cutover sequencing across Drupal and Magento prevented out-of-sync dependencies between vehicle content and live booking flows."
+      },
+      "sections": {
+        "problem": [
+          "The digital platform ran across two separate applications: Magento managed inventory, orders, and vehicle bookings, while Drupal managed editorial and marketing content. Because customers moved seamlessly between content pages and booking flows, deploying one application without coordinating with the other risked mismatched states and prolonged maintenance windows."
+        ],
+        "contribution": [
+          "I delivered backend features for the engagement while simultaneously contributing to Royal Enfield. Alongside feature work, I helped streamline how releases were coordinated across Magento and Drupal—making cross-platform dependencies explicit, aligning deployment sequences, and tightening handoffs before cutover.",
+          "While the overall ~50% reduction in release downtime was a shared team result, my specific contribution focused on the backend implementation and the coordination work that brought both application release paths into alignment."
+        ],
+        "outcome": [
+          "Together, the team achieved an approximately 50% reduction in release downtime across the connected Magento and Drupal platforms, while continuing to ship backend capabilities on schedule alongside parallel project commitments."
+        ]
+      },
+      "technicalDetails": {
+        "summary": "Technical details: dual-platform split and release alignment",
+        "items": [
+          {
+            "label": "Magento Responsibilities",
+            "detail": "Transactional backend handling vehicle inventory, orders, and customer bookings."
+          },
+          {
+            "label": "Drupal Responsibilities",
+            "detail": "Content management layer powering model pages, campaigns, and editorial experiences."
+          },
+          {
+            "label": "Coordinated Release Path",
+            "detail": "Shared pre-release verification and sequenced cutover steps reduced window overlap mismatches and shortened total downtime during joint deployments."
+          }
+        ]
+      },
+      "preview": "Coordinated Magento and Drupal releases that helped cut team downtime by roughly half.",
+      "chapter": {
+        "discipline": "Release engineering",
+        "contribution": "I delivered backend features and helped coordinate the Magento and Drupal cutover so that content and bookings could go live together.",
+        "result": "~50%",
+        "caption": "less release downtime across both platforms"
+      }
+    },
+    {
+      "client": "HINCOL",
+      "title": "B2B sales and approval workflows",
+      "summary": "Built and maintained Laravel sales and multi-step approval workflows supporting order operations across more than 8,900 customers and 450+ products.",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "Approval Workflows"
+      ],
+      "slug": "hincol",
+      "number": "04",
+      "kind": "Project brief",
+      "roleContext": "Laravel sales and multi-step order approvals",
+      "metric": {
+        "value": "8,900+ customers · 450+ products",
+        "context": "Supported operations"
+      },
+      "chapter": {
+        "discipline": "Commerce operations",
+        "contribution": "I built and maintained Laravel workflows for B2B sales, taking orders through multiple approval steps across a catalogue of 450+ products.",
+        "result": "8,900+",
+        "caption": "customers supported by the sales workflows"
+      }
+    },
+    {
+      "client": "Vedanta Black Mountain",
+      "title": "Go microservices for mining operations",
+      "summary": "Developed eight Go services backed by PostgreSQL and RabbitMQ to handle operational workflows including contract processing and shipment-location data.",
+      "technologies": [
+        "Go",
+        "PostgreSQL",
+        "RabbitMQ"
+      ],
+      "slug": "vedanta-black-mountain",
+      "number": "05",
+      "kind": "Project brief",
+      "roleContext": "Go services for contract and shipment workflows",
+      "metric": {
+        "value": "8 Go services",
+        "context": "Supported operations"
+      },
+      "chapter": {
+        "discipline": "Distributed systems",
+        "contribution": "I developed Go services for contract processing and shipment-location data, using PostgreSQL for storage and RabbitMQ for messaging.",
+        "result": "8",
+        "caption": "Go services for mining operations"
+      }
+    }
+  ],
+  "experience": {
+    "heading": "Experience & Background",
+    "summary": "I have worked at Razorfish in Gurugram since January 2022, delivering backend systems, API integrations, and cross-platform commerce releases. Beyond writing code, I mentor junior developers, improve technical documentation so teams share knowledge reliably, and participate in technical interviews.",
+    "careerDirections": "Alongside software engineering, I am open to technical consulting, solutions engineering, and project or delivery management roles where architectural clarity, stakeholder alignment, and dependable execution matter.",
+    "timeline": [
+      {
+        "title": "Software Developer",
+        "company": "Razorfish",
+        "location": "Gurugram, India",
+        "type": "Full-time",
+        "period": "December 2023 – Present",
+        "highlights": [
+          "Developed and maintained scalable eCommerce capabilities on the Spryker platform, focusing on reliability and performance.",
+          "Led API development and third-party integration efforts using Redis, Elasticsearch, RabbitMQ, and Jenkins.",
+          "Mentored junior developers, documented technical processes, and participated in technical interviews."
+        ],
+        "technologies": [
+          "Spryker",
+          "PHP",
+          "Redis",
+          "Elasticsearch",
+          "RabbitMQ",
+          "Jenkins"
+        ]
+      },
+      {
+        "title": "Associate Software Developer",
+        "company": "Razorfish",
+        "location": "Gurugram, India",
+        "type": "Full-time",
+        "period": "January 2022 – December 2023",
+        "highlights": [
+          "Collaborated with eCommerce architects to build and maintain web applications across Laravel, Magento, and Spryker.",
+          "Conducted code reviews, debugged production issues with senior engineers, and contributed to API integrations and feature releases."
+        ],
+        "technologies": [
+          "Laravel",
+          "Magento",
+          "Spryker",
+          "JavaScript",
+          "React.js",
+          "Node.js",
+          "SQL",
+          "MongoDB",
+          "Git"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "MCA in Computer Applications",
+        "institution": "SRM Institute of Science and Technology",
+        "location": "Ghaziabad, Uttar Pradesh",
+        "period": "July 2020 – July 2022"
+      },
+      {
+        "degree": "B.Sc. in Computer Science",
+        "institution": "SRM Institute of Science and Technology",
+        "location": "Ghaziabad, Uttar Pradesh",
+        "period": "July 2017 – June 2020"
+      }
+    ],
+    "credentials": [
+      {
+        "name": "Spryker Certified Foundations Developer",
+        "period": "September 2022 – September 2023"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let’s talk",
+    "message": "I’m open to software engineering, technical consulting, solutions engineering, and project or delivery management conversations across industries. If a team needs someone who can connect technical execution with practical business outcomes, I’d be glad to connect.",
+    "linkedinLabel": "Connect on LinkedIn"
+  }
+}

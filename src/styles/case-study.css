@@ -1,0 +1,364 @@
+/* Case Study Detail Page */
+.breadcrumb {
+  padding-top: 1.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.article-header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.article-title {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  margin-bottom: 0.85rem;
+}
+
+.article-summary {
+  font-size: 1.125rem;
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+}
+
+.article-facts {
+  display: grid;
+  gap: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .article-facts {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.fact-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.fact-value {
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 0;
+}
+
+.article-body {
+  padding-block: 2.25rem;
+}
+
+.story-section {
+  margin-bottom: 2.25rem;
+}
+
+.story-section h2 {
+  font-size: 1.375rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Interactive Diagram Figure */
+.diagram-figure {
+  margin: 2rem 0 2.5rem 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .diagram-figure {
+    padding: 1.5rem;
+  }
+}
+
+.diagram-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.diagram-kind-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.diagram-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.diagram-btn {
+  appearance: none;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.75rem;
+  cursor: pointer;
+}
+
+.diagram-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.diagram-btn.is-active,
+.diagram-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.diagram-btn-replay {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.diagram-btn-replay:hover {
+  background-color: var(--bg-accent-soft);
+}
+
+/* Redington Interactive Motion Workflow Strip */
+.workflow-telemetry {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.workflow-message-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.workflow-order-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.65rem;
+  transition: box-shadow 0.25s ease;
+}
+
+.workflow-order-counter.is-guarded {
+  box-shadow: 0 0 0 3px rgba(27, 73, 101, 0.2);
+}
+
+.workflow-replay-lane {
+  position: relative;
+  height: 28px;
+  flex: 1 1 190px;
+  min-width: 165px;
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.retry-packet {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  margin-top: -10px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.diagram-inspector {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  background-color: var(--bg-accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+}
+
+.diagram-inspector-text {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram-svg [data-node],
+.diagram-svg [data-flow] {
+  transition: opacity 0.24s ease;
+}
+
+.diagram-svg .svg-dimmed {
+  opacity: 0.24;
+}
+
+.diagram-svg .svg-highlighted rect {
+  stroke: var(--accent);
+  stroke-width: 2.25;
+}
+
+.diagram-svg .svg-alert rect {
+  stroke: var(--alert-amber);
+  stroke-width: 2.25;
+}
+
+.diagram-svg .svg-flowing {
+  stroke: var(--accent);
+  stroke-dasharray: 6 5;
+  animation: packetFlow 1.25s linear infinite;
+}
+
+@keyframes packetFlow {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+
+.diagram-mobile {
+  display: block;
+}
+
+.diagram-desktop {
+  display: none;
+}
+
+@media (min-width: 680px) {
+  .diagram-mobile {
+    display: none;
+  }
+
+  .diagram-desktop {
+    display: block;
+  }
+}
+
+.diagram-caption {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+/* Progressive Disclosure for Technical Details */
+.tech-details {
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.tech-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tech-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-details summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tech-details[open] summary::after {
+  content: "−";
+}
+
+.tech-details-list {
+  margin: 1rem 0 0 0;
+  padding: 1rem 0 0 0;
+  border-top: 1px solid var(--border-strong);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.tech-details-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 0.2rem;
+}
+
+.tech-details-row dd {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+/* Case Study Footer Navigation */
+.case-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
